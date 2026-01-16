@@ -24,7 +24,7 @@ struct SettingsView: View {
                     SettingsSection(title: "CONFIGURATION API", icon: "key.fill") {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack(spacing: 10) {
-                                SecureField("sk-...", text: $apiKeyInput)
+                                SecureField("gsk_...", text: $apiKeyInput)
                                     .textFieldStyle(RefinedTextFieldStyle())
                                     .frame(maxWidth: .infinity)
                                 
@@ -50,7 +50,7 @@ struct SettingsView: View {
                                 
                                 Spacer()
                                 
-                                Link(destination: URL(string: "https://platform.openai.com/api-keys")!) {
+                                Link(destination: URL(string: "https://console.groq.com/keys")!) {
                                     HStack(spacing: 4) {
                                         Text("Obtenir une clé")
                                         Image(systemName: "arrow.up.right")
@@ -105,7 +105,7 @@ struct SettingsView: View {
                                     .foregroundColor(.secondary)
                             }
                             Spacer()
-                            Text("gpt-4o-mini-transcribe")
+                            Text("whisper-large-v3-turbo")
                                 .font(.system(size: 10, weight: .bold))
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 4)
@@ -186,7 +186,7 @@ struct SettingsView: View {
         VStack(spacing: 0) {
             Divider().opacity(0.5)
             HStack {
-                Text("Whisper utilise l'API OpenAI pour une précision optimale.")
+                Text("Whisper utilise l'API Groq (gratuit) pour une précision optimale.")
                     .font(.system(size: 10))
                     .foregroundColor(.secondary.opacity(0.7))
                 

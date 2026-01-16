@@ -22,7 +22,7 @@ final class TranscriptionService {
             throw TranscriptionError.noAPIKey
         }
 
-        guard let url = URL(string: Constants.openAITranscriptionURL) else {
+        guard let url = URL(string: Constants.groqTranscriptionURL) else {
             throw TranscriptionError.invalidURL
         }
 
@@ -46,7 +46,7 @@ final class TranscriptionService {
         // Ajouter le modèle
         body.append("--\(boundary)\r\n".data(using: .utf8)!)
         body.append("Content-Disposition: form-data; name=\"model\"\r\n\r\n".data(using: .utf8)!)
-        body.append("\(Constants.openAIModel)\r\n".data(using: .utf8)!)
+        body.append("\(Constants.groqModel)\r\n".data(using: .utf8)!)
 
         // Ajouter la langue (français)
         body.append("--\(boundary)\r\n".data(using: .utf8)!)
@@ -90,7 +90,7 @@ final class TranscriptionService {
 
         // Créer un petit fichier audio de test (silence)
         // Pour valider, on fait juste une requête simple
-        guard let url = URL(string: "https://api.openai.com/v1/models") else {
+        guard let url = URL(string: "https://api.groq.com/openai/v1/models") else {
             if let original = originalKey {
                 _ = KeychainHelper.shared.save(apiKey: original)
             }
